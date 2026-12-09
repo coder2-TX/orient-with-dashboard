@@ -4,6 +4,7 @@
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/page-bundles/page-1135fd35c260edf2.css') }}?v=1135fd35c260edf2">
+  <link rel="stylesheet" href="{{ asset('assets/css/pages/about/methodology-icons.css') }}?v=20261209">
 @endpush
 
 @push('scripts_head')

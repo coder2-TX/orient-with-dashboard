@@ -1,0 +1,18 @@
+/* Methodology icons - automatic theme colors */
+#methodology .oy-method-icon-mask {
+    display: block;
+    width: 36px;
+    height: 36px;
+    background-color: currentColor;
+    -webkit-mask: var(--oy-method-icon) center / contain no-repeat;
+    mask: var(--oy-method-icon) center / contain no-repeat;
+    mask-mode: alpha;
+}
+
+#methodology .oy-method-card__icon {
+    color: var(--oy-color-navy, #173159);
+}
+
+#methodology .oy-method-card:hover .oy-method-card__icon {
+    color: var(--oy-color-white, #ffffff);
+}

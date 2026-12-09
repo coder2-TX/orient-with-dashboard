@@ -32,16 +32,27 @@
 
         <article class="oy-method-card oy-reveal oy-delay-{{ 2 + $i }}">
           <div class="oy-method-card__icon" aria-hidden="true">
-            @if(!empty($customIcon))
-              <img
-                src="{{ Storage::disk('public')->url($customIcon) }}"
-                alt="{{ $item['title_en'] ?? 'Icon' }}"
-                loading="lazy"
-                style="width:36px;height:36px;object-fit:contain;"
-              >
-            @else
-              <i class="{{ $iconClass }}"></i>
-            @endif
+            @php
+              $allowedIcons = AboutMethodology::iconOptions();
+              $defaultIcon = AboutMethodology::defaultItems()[$i]['icon_class'] ?? 'fa-solid fa-circle';
+
+              $safeIcon = array_key_exists($iconClass, $allowedIcons)
+                ? $iconClass
+                : $defaultIcon;
+
+              $iconName = str_replace(['fa-solid fa-', 'fa-regular fa-'], '', $safeIcon);
+
+              $iconUrl = asset('assets/images/icons/methodology/' . $iconName . '.svg');
+
+              if (is_string($customIcon)
+                  && preg_match('~\Aabout/method/icons/custom/[a-zA-Z0-9_-]+\.(svg|webp|png|jpe?g)\z~i', $customIcon)
+                  && Storage::disk('public')->exists($customIcon)) {
+                  $iconUrl = asset('storage/' . $customIcon);
+              }
+            @endphp
+
+            <span class="oy-method-icon-mask"
+                  style="--oy-method-icon: url('{{ $iconUrl }}');"></span>
           </div>
 
           <h3 class="oy-method-card__title">{{ $item['title_en'] ?? '' }}</h3>
