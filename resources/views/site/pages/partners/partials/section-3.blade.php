@@ -2,6 +2,7 @@
 {{-- ORIENT YEMEN - Why Partners Choose Us (same layout as About Methodology) --}}
 
 @push('styles')
+  <link rel="stylesheet" href="{{ asset('assets/css/pages/about/methodology-icons.css') }}?v=20261209-2">
   <link rel="stylesheet" href="{{ asset('assets/css/pages/about/section5.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/pages/partners/section3-overrides.css') }}">
 @endpush
@@ -49,11 +50,27 @@
 
         <article class="oy-method-card oy-reveal oy-delay-{{ $delay }}">
           <div class="oy-method-card__icon" aria-hidden="true">
-            @if($customIcon)
-              <img src="{{ Storage::disk('public')->url($customIcon) }}" alt="" loading="lazy">
-            @else
-              <i class="{{ $iconClass }}"></i>
-            @endif
+            @php
+              $allowedIcons = PartnersTrust::iconOptions();
+              $defaultIcon = PartnersTrust::defaultItems()[$idx]['icon_class'] ?? 'fa-solid fa-circle';
+
+              $safeIcon = is_string($iconClass) && array_key_exists($iconClass, $allowedIcons)
+                  ? $iconClass
+                  : $defaultIcon;
+
+              $iconName = str_replace('fa-solid fa-', '', $safeIcon);
+
+              $iconUrl = asset('assets/images/icons/methodology/' . $iconName . '.svg');
+
+              if (is_string($customIcon)
+                  && preg_match('~\Apartners/trust/icons/[a-zA-Z0-9_-]+\.(svg|webp|png|jpe?g)\z~i', $customIcon)
+                  && Storage::disk('public')->exists($customIcon)) {
+                  $iconUrl = asset('storage/' . $customIcon);
+              }
+            @endphp
+
+            <span class="oy-method-icon-mask"
+                  style="--oy-method-icon: url('{{ $iconUrl }}');"></span>
           </div>
           <h3 class="oy-method-card__title">{{ $title }}</h3>
           <p class="oy-method-card__desc">{{ $desc }}</p>

@@ -1,5 +1,6 @@
 /* Methodology icons - automatic theme colors */
-#methodology .oy-method-icon-mask {
+#methodology .oy-method-icon-mask,
+#why-partners .oy-method-icon-mask {
     display: block;
     width: 36px;
     height: 36px;
@@ -9,10 +10,12 @@
     mask-mode: alpha;
 }
 
-#methodology .oy-method-card__icon {
+#methodology .oy-method-card__icon,
+#why-partners .oy-method-card__icon {
     color: var(--oy-color-navy, #173159);
 }
 
-#methodology .oy-method-card:hover .oy-method-card__icon {
+#methodology .oy-method-card:hover .oy-method-card__icon,
+#why-partners .oy-method-card:hover .oy-method-card__icon {
     color: var(--oy-color-white, #ffffff);
 }
