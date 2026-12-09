@@ -22,6 +22,8 @@ class EditUser extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
+        unset($data['email']);
+
         $passwordWasSent = array_key_exists('password', $data) && filled($data['password'] ?? null);
 
         $isEditingSelf =

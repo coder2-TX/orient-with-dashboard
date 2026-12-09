@@ -21,7 +21,10 @@ class UserForm
                 ->email()
                 ->required()
                 ->maxLength(255)
-                ->unique(ignoreRecord: true),
+                ->unique(ignoreRecord: true)
+                ->disabled()
+                ->dehydrated(false)
+                ->helperText('لا يمكن تغيير البريد الإلكتروني لحساب الإدارة.'),
 
             TextInput::make('password')
                 ->label('كلمة المرور')

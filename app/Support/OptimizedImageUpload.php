@@ -20,8 +20,34 @@ final class OptimizedImageUpload
 
         $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($path);
         if ($mime === 'image/svg+xml' || ($mime === 'text/xml' && strtolower($file->getClientOriginalExtension()) === 'svg')) {
-            // SVG is an existing supported icon/logo format. Keep it as vector.
-            return $file->storePublicly($directory, 'public');
+            $size = filesize($path);
+
+            if ($size === false || $size < 1 || $size > 1048576) {
+                throw new RuntimeException('Invalid SVG file size.');
+            }
+
+            $raw = file_get_contents($path);
+
+            if ($raw === false || trim($raw) === '') {
+                throw new RuntimeException('Unable to read SVG image.');
+            }
+
+            $sanitizer = new \enshrined\svgSanitize\Sanitizer();
+            $sanitizer->removeRemoteReferences(true);
+
+            $clean = $sanitizer->sanitize($raw);
+
+            if (! is_string($clean) || trim($clean) === '') {
+                throw new RuntimeException('Invalid or unsafe SVG image.');
+            }
+
+            $target = $directory . '/' . Str::ulid() . '.svg';
+
+            if (! Storage::disk('public')->put($target, $clean, ['visibility' => 'public'])) {
+                throw new RuntimeException('Unable to store SVG image.');
+            }
+
+            return $target;
         }
 
         if (! in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
